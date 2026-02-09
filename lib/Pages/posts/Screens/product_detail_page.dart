@@ -28,7 +28,9 @@ class _PostDetailPageState extends State<PostDetailPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-leading: Icon(Icons.arrow_back_ios),
+leading: GestureDetector(onTap: () {
+  Navigator.of(context).pop();
+},child: Icon(Icons.arrow_back_ios)),
       ),
       body: SafeArea(
         child: FutureBuilder<ProductDetailModel>(

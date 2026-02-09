@@ -40,19 +40,35 @@ class BlocCard extends StatelessWidget {
             ),
             SizedBox(height: 6),
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  post.title ?? '--',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16,
-                    color: AppColors.grey900Color,
+                Expanded(
+                  child: Text(
+                    post.title ?? '--',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                      color: AppColors.grey900Color,
+                    ),
                   ),
                 ),
-                Spacer(),
-                Image.asset(AssetHelper.tagIcon, height: 28, width: 24),
+                SizedBox(
+                  width: 32, // fixed space for icon + gap
+                  child: Align(
+                    alignment: Alignment.topRight,
+                    child: Image.asset(
+                      AssetHelper.tagIcon,
+                      height: 28,
+                      width: 24,
+                    ),
+                  ),
+                ),
               ],
             ),
+
+
             SizedBox(height: 6),
             Text(
               post.body ?? '--',
